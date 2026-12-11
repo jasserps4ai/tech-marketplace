@@ -1,10 +1,6 @@
 ```javascript
 'use strict';
 
-/* =====================================
-   ELECTROVA — MAIN INTERACTIONS
-===================================== */
-
 document.addEventListener('DOMContentLoaded', () => {
 
   const menuToggle = document.getElementById('menuToggle');
@@ -12,19 +8,20 @@ document.addEventListener('DOMContentLoaded', () => {
   const header = document.getElementById('header');
   const yearElement = document.getElementById('year');
 
-  /* Current year */
+  /* CURRENT YEAR */
 
   if (yearElement) {
     yearElement.textContent = String(new Date().getFullYear());
   }
 
-  /* Mobile navigation */
+  /* MOBILE NAVIGATION */
 
   function closeMenu() {
     if (!menuToggle || !mainNav) return;
 
     menuToggle.setAttribute('aria-expanded', 'false');
     menuToggle.setAttribute('aria-label', 'فتح القائمة');
+
     mainNav.classList.remove('open');
   }
 
@@ -34,17 +31,19 @@ document.addEventListener('DOMContentLoaded', () => {
     const isOpen =
       menuToggle.getAttribute('aria-expanded') === 'true';
 
+    const nextState = !isOpen;
+
     menuToggle.setAttribute(
       'aria-expanded',
-      String(!isOpen)
+      String(nextState)
     );
 
     menuToggle.setAttribute(
       'aria-label',
-      isOpen ? 'فتح القائمة' : 'إغلاق القائمة'
+      nextState ? 'إغلاق القائمة' : 'فتح القائمة'
     );
 
-    mainNav.classList.toggle('open', !isOpen);
+    mainNav.classList.toggle('open', nextState);
   }
 
   if (menuToggle && mainNav) {
@@ -62,6 +61,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     document.addEventListener('click', event => {
+
       if (
         mainNav.classList.contains('open') &&
         !mainNav.contains(event.target) &&
@@ -69,17 +69,19 @@ document.addEventListener('DOMContentLoaded', () => {
       ) {
         closeMenu();
       }
+
     });
 
   }
 
-  /* Header scroll state */
+  /* HEADER SCROLL EFFECT */
 
   if (header) {
 
     let ticking = false;
 
     function updateHeader() {
+
       header.classList.toggle(
         'scrolled',
         window.scrollY > 30
@@ -98,15 +100,16 @@ document.addEventListener('DOMContentLoaded', () => {
     }, { passive: true });
 
     updateHeader();
-
   }
 
-  /* Close mobile menu when viewport expands */
+  /* RESPONSIVE MENU */
 
   window.addEventListener('resize', () => {
+
     if (window.innerWidth > 760) {
       closeMenu();
     }
+
   });
 
 });
