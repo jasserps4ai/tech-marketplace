@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b12">
+  <title>إدارة ELECTROVA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="script.js" defer></script>
+</head>
+<body class="admin-body">
+  <main class="admin-shell">
+    <header class="admin-topbar">
+      <a class="admin-brand" href="../"><span class="admin-brand-mark">E.</span><span>ELECTROVA <small>CONTROL CENTER</small></span></a>
+      <a class="admin-store-link" href="../" target="_blank" rel="noopener">عرض المتجر ↗</a>
+    </header>
+
+    <section id="loginPanel" class="login-panel">
+      <div class="login-card">
+        <span class="eyebrow">PRIVATE ACCESS</span>
+        <div class="admin-brand-mark login-mark">E.</div>
+        <h1>دخول الإدارة</h1>
+        <p>سجّل الدخول بحساب المالك للوصول إلى لوحة تحكم ELECTROVA.</p>
+        <form id="loginForm">
+          <label for="email">البريد الإلكتروني</label>
+          <input id="email" type="email" autocomplete="username" required placeholder="name@example.com">
+          <label for="password">كلمة المرور</label>
+          <input id="password" type="password" autocomplete="current-password" required placeholder="••••••••">
+          <button class="admin-primary-button" type="submit">تسجيل الدخول</button>
+          <div id="loginMessage" class="admin-message" role="status"></div>
+        </form>
+      </div>
+    </section>
+
+    <section id="dashboardPanel" class="dashboard-panel" hidden>
+      <div class="dashboard-heading">
+        <div><span class="eyebrow">ELECTROVA / ADMINISTRATION</span><h1>لوحة التحكم</h1><p id="adminWelcome">إدارة المتجر والمنتجات.</p></div>
+        <button id="logoutButton" class="admin-secondary-button" type="button">تسجيل الخروج</button>
+      </div>
+
+      <div class="stats-grid">
+        <article class="stat-card"><span>إجمالي المنتجات</span><strong id="totalProducts">—</strong></article>
+        <article class="stat-card"><span>منتجات منشورة</span><strong id="publishedProducts">—</strong></article>
+        <article class="stat-card"><span>مسودات</span><strong id="draftProducts">—</strong></article>
+      </div>
+
+      <section class="admin-section">
+        <div class="admin-section-heading"><div><span class="eyebrow">CATALOGUE MANAGER</span><h2 id="formHeading">إضافة منتج جديد</h2></div><button id="resetFormButton" class="admin-secondary-button" type="button">منتج جديد +</button></div>
+        <form id="productForm" class="product-form">
+          <input type="hidden" id="productId">
+          <div class="form-grid">
+            <div class="form-field"><label for="productName">اسم المنتج *</label><input id="productName" required maxlength="180"></div>
+            <div class="form-field"><label for="productSlug">رابط المنتج (Slug) *</label><input id="productSlug" required maxlength="180" placeholder="product-name"></div>
+            <div class="form-field"><label for="productBrand">الماركة</label><input id="productBrand"></div>
+            <div class="form-field"><label for="productModel">الموديل</label><input id="productModel"></div>
+            <div class="form-field"><label for="productCategory">التصنيف</label><select id="productCategory"><option value="">اختر التصنيف</option><option>هواتف وتابلت</option><option>لابتوبات</option><option>كمبيوتر</option><option>قطع كمبيوتر</option><option>قطع غيار موبايلات</option><option>إكسسوارات</option><option>أخرى</option></select></div>
+            <div class="form-field"><label for="productPrice">السعر بالجنيه المصري *</label><input id="productPrice" type="number" min="0" step="0.01" required></div>
+            <div class="form-field"><label for="productOldPrice">السعر قبل الخصم</label><input id="productOldPrice" type="number" min="0" step="0.01"></div>
+            <div class="form-field"><label for="productStock">الكمية بالمخزون</label><input id="productStock" type="number" min="0" step="1" value="0"></div>
+            <div class="form-field full-width"><label for="productDescription">وصف المنتج</label><textarea id="productDescription" rows="4"></textarea></div>
+            <div class="form-field full-width"><label for="productSpecs">المواصفات (كل سطر: الخاصية: القيمة)</label><textarea id="productSpecs" rows="5" placeholder="الشاشة: 6.7 بوصة&#10;الذاكرة: 256GB"></textarea><small>اكتب المواصفات المؤكدة فقط؛ كل سطر في صورة خاصية: قيمة.</small></div>
+            <div class="form-field full-width"><label for="productImages">صور المنتج</label><input id="productImages" type="file" accept="image/*" multiple><small>يمكن اختيار أكثر من صورة. الحد الأقصى 50MB لكل ملف.</small></div>
+            <div class="form-field full-width"><label for="productVideos">فيديوهات المنتج</label><input id="productVideos" type="file" accept="video/*" multiple><small>يمكن اختيار أكثر من فيديو. الحد الأقصى 50MB لكل ملف.</small></div>
+            <div class="form-field full-width"><label for="productStatus">حالة المنتج</label><select id="productStatus"><option value="draft">مسودة — غير ظاهر للزوار</option><option value="published">منشور — ظاهر في المتجر</option><option value="archived">مؤرشف</option></select></div>
+          </div>
+          <div class="form-actions"><button class="admin-primary-button" id="saveProductButton" type="submit">حفظ المنتج</button><span id="formMessage" class="admin-message" role="status"></span></div>
+        </form>
+      </section>
+
+      <section class="admin-section">
+        <div class="admin-section-heading"><div><span class="eyebrow">YOUR INVENTORY</span><h2>المنتجات الحالية</h2></div><button id="refreshButton" class="admin-secondary-button" type="button">تحديث القائمة ↻</button></div>
+        <div id="productsTableWrap" class="products-table-wrap"><div class="empty-state">جاري تحميل المنتجات...</div></div>
+      </section>
+    </section>
+  </main>
+</body>
+</html>
