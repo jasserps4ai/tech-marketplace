@@ -1,95 +1,113 @@
 ```javascript
-"use strict";
+'use strict';
 
-document.addEventListener("DOMContentLoaded", () => {
+/* =====================================
+   ELECTROVA — MAIN INTERACTIONS
+===================================== */
 
-    // Mobile navigation
-    const menuToggle = document.getElementById("menuToggle");
-    const navigation = document.getElementById("navigation");
+document.addEventListener('DOMContentLoaded', () => {
 
-    if (menuToggle && navigation) {
+  const menuToggle = document.getElementById('menuToggle');
+  const mainNav = document.getElementById('mainNav');
+  const header = document.getElementById('header');
+  const yearElement = document.getElementById('year');
 
-        menuToggle.addEventListener("click", () => {
-            const isOpen = navigation.classList.toggle("open");
+  /* Current year */
 
-            menuToggle.setAttribute("aria-expanded", String(isOpen));
-            menuToggle.setAttribute(
-                "aria-label",
-                isOpen ? "إغلاق القائمة" : "فتح القائمة"
-            );
-        });
+  if (yearElement) {
+    yearElement.textContent = String(new Date().getFullYear());
+  }
 
-        navigation.querySelectorAll("a").forEach(link => {
-            link.addEventListener("click", () => {
-                navigation.classList.remove("open");
-                menuToggle.setAttribute("aria-expanded", "false");
-            });
-        });
+  /* Mobile navigation */
 
-    }
+  function closeMenu() {
+    if (!menuToggle || !mainNav) return;
 
-    // Smooth navigation
-    document.querySelectorAll('a[href^="#"]').forEach(link => {
+    menuToggle.setAttribute('aria-expanded', 'false');
+    menuToggle.setAttribute('aria-label', 'فتح القائمة');
+    mainNav.classList.remove('open');
+  }
 
-        link.addEventListener("click", event => {
+  function toggleMenu() {
+    if (!menuToggle || !mainNav) return;
 
-            const targetId = link.getAttribute("href");
+    const isOpen =
+      menuToggle.getAttribute('aria-expanded') === 'true';
 
-            if (!targetId || targetId === "#") return;
-
-            const target = document.querySelector(targetId);
-
-            if (target) {
-                event.preventDefault();
-
-                target.scrollIntoView({
-                    behavior: "smooth",
-                    block: "start"
-                });
-            }
-
-        });
-
-    });
-
-    // Footer year
-    const footerYear = document.querySelector(".footer > span");
-
-    if (footerYear) {
-        footerYear.textContent =
-            `© ${new Date().getFullYear()} TECH MARKETPLACE`;
-    }
-
-    // Reveal animations
-    const revealElements = document.querySelectorAll(
-        ".category-card, .empty-products, .ai-content"
+    menuToggle.setAttribute(
+      'aria-expanded',
+      String(!isOpen)
     );
 
-    if ("IntersectionObserver" in window) {
+    menuToggle.setAttribute(
+      'aria-label',
+      isOpen ? 'فتح القائمة' : 'إغلاق القائمة'
+    );
 
-        const observer = new IntersectionObserver(entries => {
+    mainNav.classList.toggle('open', !isOpen);
+  }
 
-            entries.forEach(entry => {
+  if (menuToggle && mainNav) {
 
-                if (entry.isIntersecting) {
-                    entry.target.classList.add("revealed");
-                    observer.unobserve(entry.target);
-                }
+    menuToggle.addEventListener('click', toggleMenu);
 
-            });
+    mainNav.querySelectorAll('a[href^="#"]').forEach(link => {
+      link.addEventListener('click', closeMenu);
+    });
 
-        }, {
-            threshold: 0.12
-        });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') {
+        closeMenu();
+      }
+    });
 
-        revealElements.forEach(element => {
-            element.classList.add("reveal");
-            observer.observe(element);
-        });
+    document.addEventListener('click', event => {
+      if (
+        mainNav.classList.contains('open') &&
+        !mainNav.contains(event.target) &&
+        !menuToggle.contains(event.target)
+      ) {
+        closeMenu();
+      }
+    });
 
+  }
+
+  /* Header scroll state */
+
+  if (header) {
+
+    let ticking = false;
+
+    function updateHeader() {
+      header.classList.toggle(
+        'scrolled',
+        window.scrollY > 30
+      );
+
+      ticking = false;
     }
 
-    console.log("TECH MARKETPLACE initialized successfully.");
+    window.addEventListener('scroll', () => {
+
+      if (!ticking) {
+        window.requestAnimationFrame(updateHeader);
+        ticking = true;
+      }
+
+    }, { passive: true });
+
+    updateHeader();
+
+  }
+
+  /* Close mobile menu when viewport expands */
+
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 760) {
+      closeMenu();
+    }
+  });
 
 });
 ```
