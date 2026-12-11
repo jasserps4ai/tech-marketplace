@@ -10,13 +10,14 @@
   <meta name="application-name" content="ELECTROVA">
 
   <meta property="og:type" content="website">
-  <meta property="og:title" content="ELECTROVA | Technology Reimagined">
-  <meta property="og:description" content="اكتشف عالمًا جديدًا من التكنولوجيا والإلكترونيات.">
+  <meta property="og:title" content="ELECTROVA">
+  <meta property="og:description" content="Technology. Reimagined.">
 
   <title>ELECTROVA — Technology Reimagined</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
@@ -26,9 +27,15 @@
 
 <header class="header" id="header">
 
-  <a href="#home" class="logo" aria-label="ELECTROVA - الصفحة الرئيسية">
-    <span class="logo-mark" aria-hidden="true">E</span>
-    <span class="logo-word">ELECTRO<span class="accent">VA</span></span>
+  <a href="#home" class="logo" aria-label="ELECTROVA Home">
+    <img
+      src="assets/images/electrova-logo.png"
+      alt="ELECTROVA"
+      class="brand-logo"
+      width="175"
+      height="65"
+      fetchpriority="high"
+    >
   </a>
 
   <button
@@ -51,7 +58,6 @@
   </nav>
 
   <div class="header-actions">
-    <a href="#products" class="icon-link" aria-label="استكشف المنتجات">⌕</a>
     <a href="#products" class="cart-link">
       استكشف <span>↗</span>
     </a>
@@ -60,8 +66,6 @@
 </header>
 
 <main>
-
-  <!-- HERO -->
 
   <section class="hero" id="home">
 
@@ -84,7 +88,6 @@
       </p>
 
       <div class="hero-actions">
-
         <a href="#categories" class="button button-primary">
           اكتشف المنتجات <span>↗</span>
         </a>
@@ -92,7 +95,6 @@
         <a href="#about" class="button button-secondary">
           اكتشف ELECTROVA
         </a>
-
       </div>
 
       <div class="hero-note">
@@ -105,33 +107,24 @@
     <div class="hero-visual" aria-hidden="true">
 
       <div class="visual-grid"></div>
-
       <div class="orbit orbit-one"></div>
       <div class="orbit orbit-two"></div>
 
       <div class="device-stage">
-
         <div class="device-glow"></div>
 
         <div class="device">
-
           <div class="device-camera"></div>
 
           <div class="device-screen">
-
             <div class="screen-top">ELECTROVA / 001</div>
-
             <div class="screen-symbol">E.</div>
-
             <div class="screen-bottom">
               TECHNOLOGY<br>
               REIMAGINED
             </div>
-
           </div>
-
         </div>
-
       </div>
 
       <div class="floating-label label-top">
@@ -150,23 +143,15 @@
 
   </section>
 
-
-  <!-- CATEGORIES -->
-
   <section class="categories section" id="categories">
 
     <div class="section-heading">
-
       <div>
         <span class="eyebrow">EXPLORE THE ECOSYSTEM</span>
         <h2>عالمك التقني، <span>في مكان واحد.</span></h2>
       </div>
 
-      <p>
-        اختار المجال اللي تبحث عنه<br>
-        واكتشف إمكانيات جديدة.
-      </p>
-
+      <p>اختار المجال اللي تبحث عنه<br>واكتشف إمكانيات جديدة.</p>
     </div>
 
     <div class="category-grid">
@@ -175,7 +160,7 @@
         <span class="category-number">01</span>
         <span class="category-icon">▣</span>
         <div>
-          <h3>الهواتف الذكية</h3>
+          <h3>الهواتف والتابلت</h3>
           <p>Smartphones & Tablets</p>
         </div>
         <span class="category-arrow">↗</span>
@@ -215,7 +200,7 @@
         <span class="category-number">05</span>
         <span class="category-icon">⌬</span>
         <div>
-          <h3>قطع الغيار</h3>
+          <h3>قطع غيار الموبايلات</h3>
           <p>Mobile Spare Parts</p>
         </div>
         <span class="category-arrow">↗</span>
@@ -235,13 +220,9 @@
 
   </section>
 
-
-  <!-- PRODUCTS -->
-
   <section class="products-section section" id="products">
 
     <div class="section-heading">
-
       <div>
         <span class="eyebrow">CURATED TECHNOLOGY</span>
         <h2>اكتشف <span>اختياراتك.</span></h2>
@@ -251,25 +232,15 @@
         <span class="status-dot"></span>
         CATALOGUE IN DEVELOPMENT
       </span>
-
     </div>
 
     <div class="products-placeholder">
-
       <div class="placeholder-symbol">E.</div>
-
       <h3>المستقبل قيد التجهيز.</h3>
-
-      <p>
-        نعمل على تجهيز تجربة اكتشاف المنتجات في ELECTROVA.
-      </p>
-
+      <p>نعمل على تجهيز تجربة اكتشاف المنتجات في ELECTROVA.</p>
     </div>
 
   </section>
-
-
-  <!-- ABOUT -->
 
   <section class="about-section section" id="about">
 
@@ -290,23 +261,22 @@
 
 </main>
 
-
-<!-- FOOTER -->
-
 <footer class="footer">
 
   <a href="#home" class="logo" aria-label="ELECTROVA">
-    <span class="logo-mark" aria-hidden="true">E</span>
-    <span class="logo-word">ELECTRO<span class="accent">VA</span></span>
+    <img
+      src="assets/images/electrova-logo.png"
+      alt="ELECTROVA"
+      class="brand-logo footer-logo"
+      width="155"
+      height="58"
+      loading="lazy"
+    >
   </a>
 
-  <p>
-    © <span id="year"></span> ELECTROVA
-  </p>
+  <p>© <span id="year"></span> ELECTROVA</p>
 
-  <span class="footer-status">
-    TECHNOLOGY. REIMAGINED.
-  </span>
+  <span class="footer-status">TECHNOLOGY. REIMAGINED.</span>
 
 </footer>
 
