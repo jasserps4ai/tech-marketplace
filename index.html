@@ -2,232 +2,251 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#080b12">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <title>TECH MARKETPLACE | متجر التكنولوجيا الذكي</title>
+  <meta name="theme-color" content="#080b12">
+  <meta name="description" content="TECH MARKETPLACE — اكتشف عالم التكنولوجيا.">
 
-    <meta name="description"
-          content="منصة ذكية لاكتشاف ومقارنة منتجات التكنولوجيا والإلكترونيات.">
+  <title>TECH MARKETPLACE</title>
 
-    <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 
 <body>
 
-<header class="header">
-    <a href="#" class="logo">
-        TECH<span>MARKET</span>
-    </a>
+<header class="header" id="header">
+  <a href="#" class="logo" aria-label="TECH MARKETPLACE">
+    <span class="logo-mark">T</span>
+    <span>TECH<span class="accent">MARKET</span></span>
+  </a>
 
-    <button class="menu-toggle" id="menuToggle" aria-label="فتح القائمة">
-        ☰
-    </button>
+  <button class="menu-toggle" id="menuToggle"
+          aria-label="فتح القائمة"
+          aria-expanded="false"
+          aria-controls="mainNav">
+    <span></span><span></span>
+  </button>
 
-    <nav id="navigation">
-        <a href="#home">الرئيسية</a>
-        <a href="#products">المنتجات</a>
-        <a href="#categories">الأقسام</a>
-        <a href="#about">عن المنصة</a>
-    </nav>
+  <nav class="nav" id="mainNav">
+    <a href="#home">الرئيسية</a>
+    <a href="#categories">التصنيفات</a>
+    <a href="#products">المنتجات</a>
+    <a href="#about">عن المنصة</a>
+  </nav>
 
-    <a href="#products" class="header-button">اكتشف المنتجات</a>
+  <div class="header-actions">
+    <a href="#products" class="icon-link" aria-label="البحث">⌕</a>
+    <a href="#products" class="cart-link">استكشف <span>↗</span></a>
+  </div>
 </header>
 
 <main>
 
-    <section class="hero" id="home">
+<section class="hero" id="home">
 
-        <div class="hero-content">
+  <div class="hero-content">
 
-            <div class="badge">
-                <span class="status-dot"></span>
-                منصة التكنولوجيا الذكية
-            </div>
+    <div class="eyebrow">
+      <span class="status-dot"></span>
+      TECHNOLOGY. REIMAGINED.
+    </div>
 
-            <h1>
-                مستقبل التسوق<br>
-                <span>التكنولوجي يبدأ هنا</span>
-            </h1>
+    <h1>
+      التكنولوجيا<br>
+      <span class="gradient-text">بمنظور مختلف.</span>
+    </h1>
 
-            <p>
-                اكتشف أحدث الأجهزة الإلكترونية، وقارن المنتجات،
-                واعثر على التكنولوجيا المناسبة لاحتياجاتك.
-            </p>
+    <p>
+      اكتشف عالمًا من الأجهزة والإمكانيات.
+      تجربة تسوق تقنية مصممة لتكون أبسط،
+      أذكى وأكثر تميزًا.
+    </p>
 
-            <div class="hero-actions">
-                <a href="#products" class="primary-button">
-                    استكشف المنتجات
-                </a>
+    <div class="hero-actions">
+      <a href="#categories" class="button button-primary">
+        اكتشف المنتجات <span>↗</span>
+      </a>
 
-                <a href="#categories" class="secondary-button">
-                    تصفح الأقسام
-                </a>
-            </div>
+      <a href="#about" class="button button-secondary">
+        اكتشف منصتنا
+      </a>
+    </div>
 
-            <div class="hero-stats">
-                <div>
-                    <strong>AI</strong>
-                    <span>ذكاء اصطناعي</span>
-                </div>
+    <div class="hero-note">
+      <span class="note-line"></span>
+      YOUR NEXT TECH EXPERIENCE STARTS HERE
+    </div>
 
-                <div>
-                    <strong>SMART</strong>
-                    <span>بحث ذكي</span>
-                </div>
+  </div>
 
-                <div>
-                    <strong>24/7</strong>
-                    <span>منصة سحابية</span>
-                </div>
-            </div>
+  <div class="hero-visual" aria-hidden="true">
 
+    <div class="visual-grid"></div>
+
+    <div class="orbit orbit-one"></div>
+    <div class="orbit orbit-two"></div>
+
+    <div class="device-stage">
+      <div class="device-glow"></div>
+
+      <div class="device">
+        <div class="device-camera"></div>
+        <div class="device-screen">
+          <div class="screen-top">TECH / 001</div>
+          <div class="screen-symbol">T.</div>
+          <div class="screen-bottom">FUTURE<br>IN YOUR HANDS</div>
         </div>
+      </div>
+    </div>
 
-        <div class="hero-visual">
-            <div class="orbit orbit-one"></div>
-            <div class="orbit orbit-two"></div>
+    <div class="floating-label label-top">
+      <span>01 / DISCOVER</span>
+      <strong>اكتشف الجديد</strong>
+    </div>
 
-            <div class="tech-card">
-                <div class="tech-card-top">
-                    <span>TECH MARKETPLACE</span>
-                    <span class="live">● ONLINE</span>
-                </div>
+    <div class="floating-label label-bottom">
+      <span>TECH MARKETPLACE</span>
+      <strong>Beyond Ordinary.</strong>
+    </div>
 
-                <div class="tech-symbol">✦</div>
+  </div>
 
-                <div class="tech-card-bottom">
-                    <span>SMART COMMERCE</span>
-                    <span>VERSION 1.0</span>
-                </div>
-            </div>
-        </div>
+  <div class="hero-index">01 — 04</div>
 
-    </section>
+</section>
 
-    <section class="categories section" id="categories">
+<section class="categories section" id="categories">
 
-        <div class="section-heading">
-            <span class="section-label">EXPLORE</span>
-            <h2>اكتشف <span>الأقسام</span></h2>
-            <p>كل ما تحتاجه في عالم التكنولوجيا في مكان واحد.</p>
-        </div>
+  <div class="section-heading">
+    <div>
+      <span class="eyebrow">EXPLORE THE ECOSYSTEM</span>
+      <h2>عالمك التقني، <span>في مكان واحد.</span></h2>
+    </div>
 
-        <div class="category-grid">
+    <p>اختار المجال اللي تبحث عنه<br>واكتشف إمكانيات جديدة.</p>
+  </div>
 
-            <article class="category-card">
-                <div class="category-icon">📱</div>
-                <h3>الهواتف الذكية</h3>
-                <p>Smartphones & Tablets</p>
-                <span class="category-arrow">↗</span>
-            </article>
+  <div class="category-grid">
 
-            <article class="category-card">
-                <div class="category-icon">💻</div>
-                <h3>اللابتوبات</h3>
-                <p>Laptops & Notebooks</p>
-                <span class="category-arrow">↗</span>
-            </article>
+    <a href="#products" class="category-card category-featured">
+      <span class="category-number">01</span>
+      <span class="category-icon">▣</span>
+      <div>
+        <h3>الهواتف الذكية</h3>
+        <p>Smartphones & Tablets</p>
+      </div>
+      <span class="category-arrow">↗</span>
+    </a>
 
-            <article class="category-card">
-                <div class="category-icon">🖥️</div>
-                <h3>أجهزة الكمبيوتر</h3>
-                <p>PC & Workstations</p>
-                <span class="category-arrow">↗</span>
-            </article>
+    <a href="#products" class="category-card">
+      <span class="category-number">02</span>
+      <span class="category-icon">▱</span>
+      <div>
+        <h3>اللابتوبات</h3>
+        <p>Laptops & Notebooks</p>
+      </div>
+      <span class="category-arrow">↗</span>
+    </a>
 
-            <article class="category-card">
-                <div class="category-icon">⚙️</div>
-                <h3>قطع الكمبيوتر</h3>
-                <p>PC Components</p>
-                <span class="category-arrow">↗</span>
-            </article>
+    <a href="#products" class="category-card">
+      <span class="category-number">03</span>
+      <span class="category-icon">▤</span>
+      <div>
+        <h3>أجهزة الكمبيوتر</h3>
+        <p>PC & Workstations</p>
+      </div>
+      <span class="category-arrow">↗</span>
+    </a>
 
-            <article class="category-card">
-                <div class="category-icon">🔧</div>
-                <h3>قطع الغيار</h3>
-                <p>Mobile Spare Parts</p>
-                <span class="category-arrow">↗</span>
-            </article>
+    <a href="#products" class="category-card">
+      <span class="category-number">04</span>
+      <span class="category-icon">⌘</span>
+      <div>
+        <h3>قطع الكمبيوتر</h3>
+        <p>Components & Hardware</p>
+      </div>
+      <span class="category-arrow">↗</span>
+    </a>
 
-            <article class="category-card">
-                <div class="category-icon">🎧</div>
-                <h3>الإكسسوارات</h3>
-                <p>Tech Accessories</p>
-                <span class="category-arrow">↗</span>
-            </article>
+    <a href="#products" class="category-card">
+      <span class="category-number">05</span>
+      <span class="category-icon">⌬</span>
+      <div>
+        <h3>قطع الغيار</h3>
+        <p>Mobile Spare Parts</p>
+      </div>
+      <span class="category-arrow">↗</span>
+    </a>
 
-        </div>
+    <a href="#products" class="category-card">
+      <span class="category-number">06</span>
+      <span class="category-icon">◇</span>
+      <div>
+        <h3>الإكسسوارات</h3>
+        <p>Accessories & Gadgets</p>
+      </div>
+      <span class="category-arrow">↗</span>
+    </a>
 
-    </section>
+  </div>
 
-    <section class="products section" id="products">
+</section>
 
-        <div class="section-heading">
-            <span class="section-label">MARKETPLACE</span>
-            <h2>المنتجات <span>المميزة</span></h2>
-            <p>سيظهر هنا كتالوج المنتجات بعد ربط قاعدة البيانات.</p>
-        </div>
+<section class="products-section section" id="products">
 
-        <div class="empty-products">
+  <div class="section-heading">
+    <div>
+      <span class="eyebrow">CURATED TECHNOLOGY</span>
+      <h2>اكتشف <span>اختياراتك.</span></h2>
+    </div>
 
-            <div class="empty-icon">◇</div>
+    <span class="coming-label">
+      <span class="status-dot"></span>
+      CATALOGUE IN DEVELOPMENT
+    </span>
+  </div>
 
-            <h3>الكتالوج قيد التجهيز</h3>
+  <div class="products-placeholder">
+    <div class="placeholder-symbol">T.</div>
+    <h3>المستقبل قيد التجهيز.</h3>
+    <p>نعمل على تجهيز تجربة اكتشاف المنتجات.</p>
+  </div>
 
-            <p>
-                نعمل على تجهيز نظام ذكي لإضافة المنتجات
-                وتحليل صورها وإنشاء مواصفاتها تلقائيًا.
-            </p>
+</section>
 
-            <span class="coming-soon">COMING SOON</span>
+<section class="about-section section" id="about">
 
-        </div>
+  <span class="eyebrow">A DIFFERENT PERSPECTIVE</span>
 
-    </section>
+  <h2>
+    مش مجرد متجر.<br>
+    <span class="gradient-text">تجربة تقنية جديدة.</span>
+  </h2>
 
-    <section class="ai-section section" id="about">
+  <p>
+    هدفنا بناء منصة تجمع التكنولوجيا،
+    تجربة الاستخدام، وسهولة الوصول
+    إلى المنتجات في مكان واحد.
+  </p>
 
-        <div class="ai-content">
-
-            <span class="section-label">ARTIFICIAL INTELLIGENCE</span>
-
-            <h2>
-                صورة واحدة.<br>
-                <span>منتج متكامل.</span>
-            </h2>
-
-            <p>
-                نعمل على تطوير مساعد ذكي يستطيع تحليل صور المنتجات،
-                والتعرف على الموديلات، وجمع المواصفات الموثوقة،
-                وإنشاء وصف احترافي للمنتج تلقائيًا.
-            </p>
-
-            <div class="ai-status">
-                <span class="status-dot"></span>
-                AI ENGINE — IN DEVELOPMENT
-            </div>
-
-        </div>
-
-    </section>
+</section>
 
 </main>
 
 <footer class="footer">
+  <a href="#home" class="logo">
+    <span class="logo-mark">T</span>
+    <span>TECH<span class="accent">MARKET</span></span>
+  </a>
 
-    <a href="#" class="logo">
-        TECH<span>MARKET</span>
-    </a>
+  <p>© <span id="year"></span> TECH MARKETPLACE</p>
 
-    <p>منصة تجارة التكنولوجيا الذكية.</p>
-
-    <span>© 2026 TECH MARKETPLACE</span>
-
+  <span class="footer-status">
+    BUILT WITH PURPOSE.
+  </span>
 </footer>
-
-<script src="script.js"></script>
 
 </body>
 </html>
