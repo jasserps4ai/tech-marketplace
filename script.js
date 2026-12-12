@@ -68,17 +68,94 @@ document.addEventListener('DOMContentLoaded', () => {
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
   })[char]);
 
+  function extractYouTubeId(rawUrl) {
+    const input = String(rawUrl || '').trim();
+    if (!input) return null;
+    try {
+      const parsed = new URL(input.startsWith('http') ? input : `https://${input}`);
+      const host = parsed.hostname.replace(/^www\./, '').toLowerCase();
+      let candidate = '';
+      if (host === 'youtu.be') {
+        candidate = parsed.pathname.split('/').filter(Boolean)[0] || '';
+      } else if (host === 'youtube.com' || host === 'm.youtube.com' || host === 'music.youtube.com' || host === 'youtube-nocookie.com') {
+        if (parsed.pathname === '/watch') {
+          candidate = parsed.searchParams.get('v') || '';
+        } else {
+          const parts = parsed.pathname.split('/').filter(Boolean);
+          if (['embed', 'shorts', 'live', 'v'].includes(parts[0])) {
+            candidate = parts[1] || '';
+          }
+        }
+      }
+      const cleanId = candidate.trim();
+      return /^[A-Za-z0-9_-]{11}$/.test(cleanId) ? cleanId : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function renderVideosHTML(videos, productName) {
+    if (!Array.isArray(videos) || !videos.length) return '';
+    return videos.map((item, idx) => {
+      if (item && typeof item === 'object' && item.type === 'youtube') {
+        const videoId = item.videoId || extractYouTubeId(item.url);
+        if (!videoId) return '';
+        const watchUrl = `https://www.youtube.com/watch?v=${videoId}`;
+        const embedUrl = `https://www.youtube-nocookie.com/embed/${videoId}`;
+        return `
+          <div class="video-tab-card">
+            <div class="video-tab-bar">
+              <span class="video-tab-title">فيديو #${idx + 1}</span>
+              <a class="video-yt-link" href="${escapeHTML(watchUrl)}" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+            </div>
+            <div class="video-embed-box">
+              <iframe
+                src="${escapeHTML(embedUrl)}"
+                title="${escapeHTML(productName || 'YouTube Video')}"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen
+                loading="lazy"></iframe>
+            </div>
+          </div>`;
+      }
+      const rawSrc = typeof item === 'string' ? item : item?.url;
+      if (!rawSrc) return '';
+      const ytId = extractYouTubeId(rawSrc);
+      if (ytId) {
+        const watchUrl = `https://www.youtube.com/watch?v=${ytId}`;
+        const embedUrl = `https://www.youtube-nocookie.com/embed/${ytId}`;
+        return `
+          <div class="video-tab-card">
+            <div class="video-tab-bar">
+              <span class="video-tab-title">فيديو #${idx + 1}</span>
+              <a class="video-yt-link" href="${escapeHTML(watchUrl)}" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+            </div>
+            <div class="video-embed-box">
+              <iframe
+                src="${escapeHTML(embedUrl)}"
+                title="${escapeHTML(productName || 'YouTube Video')}"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen
+                loading="lazy"></iframe>
+            </div>
+          </div>`;
+      }
+      return `<video controls playsinline src="${escapeHTML(rawSrc)}"></video>`;
+    }).join('');
+  }
+
   function openProduct(product) {
     if (!modal || !modalContent) return;
     const images = Array.isArray(product.images) ? product.images : [];
     const image = product.main_image || images[0] || '';
     const specs = product.specifications && typeof product.specifications === 'object'
       ? Object.entries(product.specifications) : [];
-    const videos = Array.isArray(product.videos) ? product.videos : [];
+    const videosHTML = renderVideosHTML(product.videos, product.name);
     modalContent.innerHTML = `
       <div class="modal-product-layout">
-        <div class="modal-product-media">${image ? `<img src="${escapeHTML(image)}" alt="${escapeHTML(product.name)}">` : '<div class="product-no-image">E.</div>'}
-          ${videos.map(url => `<video controls playsinline src="${escapeHTML(url)}"></video>`).join('')}
+        <div class="modal-product-media">
+          ${image ? `<img src="${escapeHTML(image)}" alt="${escapeHTML(product.name)}">` : '<div class="product-no-image">E.</div>'}
+          ${videosHTML}
         </div>
         <div class="modal-product-info">
           <span class="eyebrow">ELECTROVA PRODUCT</span>
@@ -111,7 +188,7 @@ document.addEventListener('DOMContentLoaded', () => {
     storeMessage.textContent = 'جاري تحميل المنتجات...';
     productsGrid.innerHTML = '';
     let query = supabaseClient.from('products')
-      .select('id,name,slug,description,brand,model,category,price,stock,main_image,images,status')
+      .select('id,name,slug,description,brand,model,category,price,stock,main_image,images,videos,specifications,status')
       .eq('status', 'published')
       .order('created_at', { ascending: false });
     if (category) query = query.eq('category', category);
