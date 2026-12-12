@@ -64,7 +64,15 @@
             <div class="form-field full-width"><label for="productDescription">وصف المنتج</label><textarea id="productDescription" rows="4"></textarea></div>
             <div class="form-field full-width"><label for="productSpecs">المواصفات (كل سطر: الخاصية: القيمة)</label><textarea id="productSpecs" rows="5" placeholder="الشاشة: 6.7 بوصة&#10;الذاكرة: 256GB"></textarea><small>اكتب المواصفات المؤكدة فقط؛ كل سطر في صورة خاصية: قيمة.</small></div>
             <div class="form-field full-width"><label for="productImages">صور المنتج</label><input id="productImages" type="file" accept="image/*" multiple><small>يمكن اختيار أكثر من صورة. الحد الأقصى 50MB لكل ملف.</small></div>
-            <div class="form-field full-width"><label for="productVideos">فيديوهات المنتج</label><input id="productVideos" type="file" accept="video/*" multiple><small>يمكن اختيار أكثر من فيديو. الحد الأقصى 50MB لكل ملف.</small></div>
+
+            <div class="form-field full-width">
+              <label for="productVideos">فيديوهات المنتج (رفع ملف أو رابط يوتيوب)</label>
+              <input id="productVideos" type="file" accept="video/*" multiple>
+              <small>يمكن رفع ملفات فيديو (حد أقصى 50MB لكل ملف) و/أو إضافة روابط يوتيوب بالأسفل (رابط في كل سطر).</small>
+              <textarea id="productYoutubeUrls" rows="2" placeholder="https://www.youtube.com/watch?v=...&#10;https://youtu.be/..."></textarea>
+              <div id="youtubePreviewBox" class="yt-preview-wrap" aria-live="polite"></div>
+            </div>
+
             <div class="form-field full-width"><label for="productStatus">حالة المنتج</label><select id="productStatus"><option value="draft">مسودة — غير ظاهر للزوار</option><option value="published">منشور — ظاهر في المتجر</option><option value="archived">مؤرشف</option></select></div>
           </div>
           <div class="form-actions"><button class="admin-primary-button" id="saveProductButton" type="submit">حفظ المنتج</button><span id="formMessage" class="admin-message" role="status"></span></div>
