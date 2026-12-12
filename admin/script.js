@@ -13,6 +13,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const loginMessage = $('loginMessage');
   const formMessage = $('formMessage');
   const productForm = $('productForm');
+  const youtubeUrlsInput = $('productYoutubeUrls');
+  const youtubePreviewBox = $('youtubePreviewBox');
   let currentProducts = [];
 
   const say = (element, message, kind = '') => {
@@ -41,6 +43,107 @@ document.addEventListener('DOMContentLoaded', () => {
     return result;
   };
   const specsToText = specs => Object.entries(specs || {}).map(([k, v]) => `${k}: ${v}`).join('\n');
+
+  function extractYouTubeId(rawUrl) {
+    const input = String(rawUrl || '').trim();
+    if (!input) return null;
+    try {
+      const parsed = new URL(input.startsWith('http') ? input : `https://${input}`);
+      const host = parsed.hostname.replace(/^www\./, '').toLowerCase();
+      let candidate = '';
+      if (host === 'youtu.be') {
+        candidate = parsed.pathname.split('/').filter(Boolean)[0] || '';
+      } else if (host === 'youtube.com' || host === 'm.youtube.com' || host === 'music.youtube.com' || host === 'youtube-nocookie.com') {
+        if (parsed.pathname === '/watch') {
+          candidate = parsed.searchParams.get('v') || '';
+        } else {
+          const parts = parsed.pathname.split('/').filter(Boolean);
+          if (['embed', 'shorts', 'live', 'v'].includes(parts[0])) {
+            candidate = parts[1] || '';
+          }
+        }
+      }
+      const cleanId = candidate.trim();
+      return /^[A-Za-z0-9_-]{11}$/.test(cleanId) ? cleanId : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function parseYouTubeLines(text) {
+    const lines = String(text || '').split('\n').map(l => l.trim()).filter(Boolean);
+    const items = [];
+    for (const line of lines) {
+      const videoId = extractYouTubeId(line);
+      if (!videoId) {
+        throw new Error(`رابط يوتيوب غير صالح: ${line}`);
+      }
+      items.push({
+        type: 'youtube',
+        url: `https://www.youtube.com/watch?v=${videoId}`,
+        videoId
+      });
+    }
+    return items;
+  }
+
+  function normalizeVideos(videos) {
+    if (!Array.isArray(videos)) return [];
+    return videos.map(item => {
+      if (typeof item === 'string') {
+        const ytId = extractYouTubeId(item);
+        return ytId
+          ? { type: 'youtube', url: `https://www.youtube.com/watch?v=${ytId}`, videoId: ytId }
+          : { type: 'upload', url: item };
+      }
+      if (item && typeof item === 'object') {
+        if (item.type === 'youtube') {
+          const ytId = item.videoId || extractYouTubeId(item.url);
+          return ytId ? { type: 'youtube', url: item.url || `https://www.youtube.com/watch?v=${ytId}`, videoId: ytId } : null;
+        }
+        if (item.url) {
+          return { type: 'upload', url: item.url };
+        }
+      }
+      return null;
+    }).filter(Boolean);
+  }
+
+  function renderYouTubeAdminPreview() {
+    if (!youtubePreviewBox || !youtubeUrlsInput) return;
+    const lines = String(youtubeUrlsInput.value || '').split('\n').map(l => l.trim()).filter(Boolean);
+    if (!lines.length) {
+      youtubePreviewBox.innerHTML = '';
+      return;
+    }
+    const cards = lines.map(line => {
+      const videoId = extractYouTubeId(line);
+      if (!videoId) {
+        return `<div class="yt-preview-card invalid"><span>رابط غير صالح: ${escapeHTML(line)}</span></div>`;
+      }
+      const watchUrl = `https://www.youtube.com/watch?v=${videoId}`;
+      const embedUrl = `https://www.youtube-nocookie.com/embed/${videoId}`;
+      return `
+        <div class="yt-preview-card">
+          <div class="yt-preview-header">
+            <span class="yt-badge">YouTube</span>
+            <a href="${escapeHTML(watchUrl)}" target="_blank" rel="noopener noreferrer" class="yt-watch-link">فتح على YouTube ↗</a>
+          </div>
+          <div class="yt-embed-frame">
+            <iframe
+              src="${escapeHTML(embedUrl)}"
+              title="YouTube video preview"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen
+              loading="lazy"></iframe>
+          </div>
+        </div>
+      `;
+    });
+    youtubePreviewBox.innerHTML = cards.join('');
+  }
+
+  youtubeUrlsInput?.addEventListener('input', renderYouTubeAdminPreview);
 
   async function verifyAdmin(user) {
     if (!user) return false;
@@ -121,6 +224,8 @@ document.addEventListener('DOMContentLoaded', () => {
     productForm.reset();
     $('productId').value = '';
     $('productStock').value = '0';
+    if (youtubeUrlsInput) youtubeUrlsInput.value = '';
+    renderYouTubeAdminPreview();
     $('formHeading').textContent = 'إضافة منتج جديد';
     $('saveProductButton').textContent = 'حفظ المنتج';
     say(formMessage, '');
@@ -137,14 +242,17 @@ document.addEventListener('DOMContentLoaded', () => {
     button.disabled = true;
     say(formMessage, 'جاري حفظ بيانات المنتج ورفع الملفات...');
     try {
+      const ytEntries = parseYouTubeLines(youtubeUrlsInput?.value || '');
       const id = $('productId').value || null;
       const existing = id ? currentProducts.find(p => p.id === id) : null;
       const imageFiles = $('productImages').files;
       const videoFiles = $('productVideos').files;
       const newImages = await uploadFiles(imageFiles, 'products/images');
-      const newVideos = await uploadFiles(videoFiles, 'products/videos');
+      const newVideoUrls = await uploadFiles(videoFiles, 'products/videos');
+      const newUploadedVideos = newVideoUrls.map(url => ({ type: 'upload', url }));
       const images = [...(Array.isArray(existing?.images) ? existing.images : []), ...newImages];
-      const videos = [...(Array.isArray(existing?.videos) ? existing.videos : []), ...newVideos];
+      const existingVideos = normalizeVideos(existing?.videos);
+      const videos = [...existingVideos, ...newUploadedVideos, ...ytEntries];
       const product = {
         name: $('productName').value.trim(),
         slug: slugify($('productSlug').value),
@@ -231,6 +339,11 @@ document.addEventListener('DOMContentLoaded', () => {
     $('productStatus').value = p.status || 'draft';
     $('productImages').value = '';
     $('productVideos').value = '';
+    const existingYt = normalizeVideos(p.videos)
+      .filter(v => v.type === 'youtube')
+      .map(v => v.url);
+    if (youtubeUrlsInput) youtubeUrlsInput.value = existingYt.join('\n');
+    renderYouTubeAdminPreview();
     $('formHeading').textContent = 'تعديل المنتج';
     $('saveProductButton').textContent = 'حفظ التعديلات';
     say(formMessage, 'الملفات الجديدة ستضاف إلى ملفات المنتج الحالية.');
